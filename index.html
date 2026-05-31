@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8efe8">
+    <meta name="description" content="A dreamy visual personality quiz for finding your main character aesthetic.">
+    <meta property="og:title" content="Main Character Aesthetic Quiz">
+    <meta property="og:description" content="Decode your visual vibe through addictive image choices.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80">
+    <meta property="twitter:card" content="summary_large_image">
+    <title>Main Character Aesthetic Quiz</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+      <nav class="topbar glass-panel">
+        <a class="brand" href="index.html" aria-label="Main Character Aesthetic Quiz">
+          <span class="brand-mark">MC</span>
+          <span>Main Character Lab</span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-toggle" id="musicToggle" type="button" aria-label="Toggle background music" title="Music">
+            <span data-icon="music">♪</span>
+          </button>
+          <button class="icon-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Theme">
+            <span data-icon="theme">◐</span>
+          </button>
+        </div>
+      </nav>
+
+      <section class="screen screen-active intro-screen" id="introScreen" aria-labelledby="introTitle">
+        <div class="intro-media">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=82" alt="Editorial fashion mood" fetchpriority="high">
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">Visual personality decoder</p>
+          <h1 id="introTitle">Find your main character aesthetic.</h1>
+          <p class="lead">Pick the images that feel like you. Our vibe engine turns tiny visual instincts into a cinematic personality result.</p>
+          <form class="name-form glass-panel" id="nameForm">
+            <label for="userName">First name</label>
+            <div class="name-row">
+              <input id="userName" name="userName" type="text" maxlength="32" autocomplete="given-name" placeholder="e.g. Aria" required>
+              <button class="primary-button" type="submit">Start</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen quiz-screen" id="quizScreen" aria-live="polite">
+        <div class="progress-wrap">
+          <span id="progressLabel">1 / 14</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <article class="question-card glass-panel">
+          <div class="question-meta">
+            <span id="questionTag">Pinterest Vibe</span>
+            <span id="sectionPulse">Reading aesthetic signals</span>
+          </div>
+          <h2 id="questionTitle"></h2>
+          <p id="questionSubtitle"></p>
+          <div class="options-grid" id="optionsGrid"></div>
+        </article>
+      </section>
+
+      <section class="screen analysis-screen" id="analysisScreen" aria-live="polite">
+        <div class="analysis-card glass-panel">
+          <div class="orbital-loader">
+            <span></span><span></span><span></span>
+          </div>
+          <h2 id="analysisTitle">Reading aesthetic signals...</h2>
+          <p id="analysisText">Matching visual preferences across your style constellation.</p>
+          <div class="analysis-meter"><span id="analysisMeter"></span></div>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen">
+        <div class="result-layout">
+          <div class="result-card glass-panel" id="shareCard">
+            <p class="eyebrow">Your aesthetic persona</p>
+            <h2 id="resultTitle"></h2>
+            <p id="resultDescription"></p>
+            <div class="traits" id="resultTraits"></div>
+          </div>
+          <div class="result-actions">
+            <button class="primary-button" id="shareButton" type="button">Share Result</button>
+            <button class="secondary-button" id="restartButton" type="button">Retake Quiz</button>
+            <p id="saveStatus" class="save-status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="exit-modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+      <div class="glass-panel exit-box">
+        <h2 id="exitTitle">Your vibe map is almost done.</h2>
+        <p>Leave now and your aesthetic analysis will stay saved on this device.</p>
+        <div class="modal-actions">
+          <button class="secondary-button" id="stayButton" type="button">Stay</button>
+          <button class="primary-button" id="leaveButton" type="button">Leave</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/questions.js"></script>
+    <script src="assets/js/scoring.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
